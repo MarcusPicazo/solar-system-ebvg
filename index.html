@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Marco Escalona">
+    <meta name="copyright" content="© 2026 Marco Escalona">
+    <meta name="description" content="Proyecto de desarrollo web creado por Marco Escalona sobre el Viaje al sitema solar de la EBVG.">
+    <meta name="keywords" content="Marco Escalona, Front-End Developer, Web Developer, Three.js, 3D">
+    
+    <title>Viaje al sistema solar - Escuela Berta von Glümer</title>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    
+    <link rel="stylesheet" href="styles.css" />
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <div id="start-screen">
+      <div class="start-content">
+        <h1 class="start-title">Explorador Cósmico</h1>
+        <div class="start-school">Escuela Berta von Glümer</div>
+        <p class="start-subtitle" id="start-sub">Un viaje interactivo por nuestro vecindario estelar</p>
+        <button class="start-btn" id="start-btn" onclick="startExperience()">Comenzar Viaje</button>
+        <p class="start-subtitle" id="start-sub-author">Por Marco Escalona</p>
+      </div>
+    </div>
+
+    <div id="info-modal">
+      <div class="modal-card">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-header">
+          <div class="owl-icon" style="width: 70px; height: 70px; margin: 0 auto">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(0, 5)">
+                <path d="M35 90 L30 98 L40 98 Z" fill="#FFA500" />
+                <path d="M65 90 L60 98 L70 98 Z" fill="#FFA500" />
+                <ellipse cx="50" cy="55" rx="38" ry="40" fill="#4682B4" stroke="#2F4F4F" stroke-width="2"/>
+                <ellipse cx="50" cy="60" rx="25" ry="30" fill="#F0F8FF" />
+                <circle cx="35" cy="40" r="14" fill="white" stroke="#2F4F4F" stroke-width="1.5"/>
+                <circle cx="65" cy="40" r="14" fill="white" stroke="#2F4F4F" stroke-width="1.5"/>
+                <circle cx="35" cy="40" r="7" fill="#1E90FF" />
+                <circle cx="65" cy="40" r="7" fill="#1E90FF" />
+                <circle cx="35" cy="40" r="3" fill="black" />
+                <circle cx="65" cy="40" r="3" fill="black" />
+                <path d="M46 48 L54 48 L50 56 Z" fill="#FFA500" stroke="#CC8400" stroke-width="1"/>
+                <path d="M20 70 L50 80 L80 70 L80 60 L50 70 L20 60 Z" fill="#8B4513" stroke="#5A3A22" stroke-width="1"/>
+                <path d="M20 60 Q35 55 50 70 Q65 55 80 60 L80 70 Q65 65 50 80 Q35 65 20 70 Z" fill="#FFFAFA" stroke="#DDD" stroke-width="1"/>
+                <path d="M10 55 Q5 70 20 75" fill="#4682B4" stroke="#2F4F4F" stroke-width="2"/>
+                <path d="M90 55 Q95 70 80 75" fill="#4682B4" stroke="#2F4F4F" stroke-width="2"/>
+                <path d="M20 20 L50 35 L80 20 L50 5 Z" fill="#191970" stroke="#000" stroke-width="1"/>
+                <path d="M25 20 L25 28 Q50 35 75 28 L75 20" fill="#191970" stroke="#000" stroke-width="1"/>
+                <line x1="80" y1="20" x2="80" y2="40" stroke="#4169E1" stroke-width="2"/>
+                <circle cx="80" cy="40" r="3" fill="#4169E1"/>
+              </g>
+            </svg>
+          </div>
+          <h2 class="modal-title" id="modal-title">Titulo</h2>
+        </div>
+        <p class="modal-text" id="modal-text">Texto de ejemplo.</p>
+      </div>
+    </div>
+
+    <div id="lang-controls" class="hidden">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')" title="Español">
+        <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice">
+          <rect width="60" height="40" fill="#AA151B" />
+          <rect y="10" width="60" height="20" fill="#F1BF00" />
+        </svg>
+      </button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')" title="English">
+        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
+          <rect width="60" height="30" fill="#012169" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="ui" class="hidden">
+      <h1 id="ui-title">Explorador Cósmico</h1>
+      <div class="control-row">
+        <div id="info-panel">Destino: Sol</div>
+        <select id="planetSelector">
+          <option value="none" disabled selected id="ui-opt-default">Ir a...</option>
+          <option value="0" id="ui-opt-sun">Sol</option>
+          <option value="10" id="ui-opt-mercury">Mercurio</option>
+          <option value="20" id="ui-opt-venus">Venus</option>
+          <option value="30" id="ui-opt-earth">Tierra</option>
+          <option value="40" id="ui-opt-mars">Marte</option>
+          <option value="50" id="ui-opt-jupiter">Júpiter</option>
+          <option value="60" id="ui-opt-saturn">Saturno</option>
+          <option value="70" id="ui-opt-uranus">Urano</option>
+          <option value="80" id="ui-opt-neptune">Neptuno</option>
+          <option value="100" id="ui-opt-galaxy">Galaxia</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <span id="ui-zoom-label" class="label-text-nav">VIAJE</span>
+        <input type="range" id="zoomSlider" min="0" max="100" value="0" step="0.1" />
+      </div>
+    </div>
+
+    <div id="labels-container"></div>
+    <div id="canvas-container"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
