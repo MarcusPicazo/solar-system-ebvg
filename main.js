@@ -538,6 +538,12 @@ function addPlanet(data) {
 }
 
 // DATOS COMPLETOS (Bilingüe + Info Extendida)
+// Fuentes de cada dato: ver DATA_SOURCES.md (NASA, IAU, ONU, USGS).
+// El número de lunas cambia seguido: actualiza MOONS y MOONS_AS_OF juntos.
+const MOONS_AS_OF = { es: "a agosto 2026", en: "as of Aug 2026" };
+const MOONS = { jupiter: 115, saturn: 293, uranus: 29, neptune: 16 };
+const moonsWithDate = (n, lang) => `${n} (${MOONS_AS_OF[lang]})`;
+
 const waypointsData = [
   {
     val: 0,
@@ -550,19 +556,21 @@ const waypointsData = [
     },
     funFact: { es: "¡Canto constantemente!", en: "I sing constantly!" },
     details: {
-      es: "El Sol es el corazón de nuestro sistema solar.\n\nDatos Asombrosos:\n• Es una enana amarilla a mitad de su vida.\n• Su gravedad es tan fuerte que mantiene a todos los planetas en órbita.\n• En su núcleo, el hidrógeno se convierte en helio a 15 millones de grados.\n• La luz tarda 8 minutos en llegar a la Tierra, ¡así que siempre ves el Sol como era hace 8 minutos!\n• Las manchas solares son áreas 'frías' magnéticas que son más grandes que la Tierra.",
-      en: "The Sun is the heart of our solar system.\n\nAmazing Facts:\n• It is a yellow dwarf star halfway through its life.\n• Its gravity is so strong it keeps all planets in orbit.\n• In its core, hydrogen fuses into helium at 15 million degrees.\n• Light takes 8 minutes to reach Earth, so you always see the Sun as it was 8 minutes ago!\n• Sunspots are 'cool' magnetic areas larger than Earth.",
+      es: "El Sol es el corazón de nuestro sistema solar.\n\nDatos Asombrosos:\n• Es una estrella enana amarilla y está a mitad de su vida.\n• Su gravedad es tan fuerte que mantiene a todos los planetas en órbita.\n• Su superficie (la fotosfera) está a unos 5,500 °C, pero su núcleo llega a unos 15 millones de °C. ¡Ahí el hidrógeno se convierte en helio!\n• La luz tarda unos 8 minutos en llegar a la Tierra, ¡así que siempre ves el Sol como era hace 8 minutos!\n• Las manchas solares son zonas más 'frías' causadas por el magnetismo del Sol. ¡Algunas son más grandes que la Tierra!",
+      en: "The Sun is the heart of our solar system.\n\nAmazing Facts:\n• It is a yellow dwarf star, about halfway through its life.\n• Its gravity is so strong it keeps all planets in orbit.\n• Its surface (the photosphere) is about 5,500 °C, but its core reaches about 15 million °C. That's where hydrogen turns into helium!\n• Light takes about 8 minutes to reach Earth, so you always see the Sun as it was 8 minutes ago!\n• Sunspots are 'cooler' areas caused by the Sun's magnetism. Some are bigger than Earth!",
     },
     stats: {
       es: [
-        { l: "Temp", v: "5,500 °C" },
-        { l: "Edad", v: "4.6 MM años" },
-        { l: "Masa", v: "99.8% del Sistema" },
+        { l: "Temp. superficie", v: "5,500 °C" },
+        { l: "Temp. núcleo", v: "15 millones °C" },
+        { l: "Edad", v: "4,600 millones de años" },
+        { l: "Masa", v: "99.8% del sistema solar" },
       ],
       en: [
-        { l: "Temp", v: "5,500 °C" },
-        { l: "Age", v: "4.6 B years" },
-        { l: "Mass", v: "99.8% of System" },
+        { l: "Surface temp", v: "5,500 °C" },
+        { l: "Core temp", v: "15 million °C" },
+        { l: "Age", v: "4.6 billion years" },
+        { l: "Mass", v: "99.8% of the Solar System" },
       ],
     },
   },
@@ -582,19 +590,21 @@ const waypointsData = [
       en: "I shrink as I cool down!",
     },
     details: {
-      es: "Mercurio es un mundo de extremos.\n\nCuriosidades:\n• De día alcanza 430°C, pero de noche baja a -180°C porque no tiene atmósfera para guardar el calor.\n• Es el planeta más rápido, viaja a 47 km por segundo.\n• La Cuenca Caloris es un cráter de impacto tan grande que cabe todo el estado de Texas dentro.\n• Un año dura solo 88 días terrestres.",
-      en: "Mercury is a world of extremes.\n\nCuriosities:\n• By day it reaches 430°C, but at night drops to -180°C because it has no atmosphere to hold heat.\n• It is the fastest planet, traveling at 47 km per second.\n• The Caloris Basin is an impact crater so large that the entire state of Texas fits inside.\n• A year lasts only 88 Earth days.",
+      es: "Mercurio es un mundo de extremos.\n\nCuriosidades:\n• De día alcanza 430 °C, pero de noche baja a -180 °C porque casi no tiene atmósfera para guardar el calor.\n• Es el planeta más rápido: viaja a 47 km por segundo.\n• La Cuenca Caloris es un cráter de impacto de unos 1,550 km de ancho: ¡más ancho que el estado de Texas!\n• Un año dura solo 88 días terrestres.",
+      en: "Mercury is a world of extremes.\n\nCuriosities:\n• By day it reaches 430 °C, but at night it drops to -180 °C because it has almost no atmosphere to hold heat.\n• It is the fastest planet: it travels at 47 km per second.\n• The Caloris Basin is an impact crater about 1,550 km wide: wider than the state of Texas!\n• A year lasts only 88 Earth days.",
     },
     stats: {
       es: [
         { l: "Diámetro", v: "4,880 km" },
-        { l: "Día", v: "59 días terrestres" },
+        { l: "Rotación", v: "59 días terrestres" },
         { l: "Atmósfera", v: "Casi inexistente" },
+        { l: "Lunas", v: "0" },
       ],
       en: [
         { l: "Diameter", v: "4,880 km" },
-        { l: "Day", v: "59 Earth days" },
+        { l: "Rotation", v: "59 Earth days" },
         { l: "Atmosphere", v: "Almost none" },
+        { l: "Moons", v: "0" },
       ],
     },
   },
@@ -611,19 +621,21 @@ const waypointsData = [
     },
     funFact: { es: "¡Giro al revés!", en: "I spin backwards!" },
     details: {
-      es: "Venus es el gemelo malvado de la Tierra.\n\nEl Infierno del Sistema:\n• Tiene miles de volcanes, posiblemente activos.\n• Su atmósfera de CO2 crea un efecto invernadero brutal, derritiendo el plomo en su superficie.\n• Un día en Venus (rotación) es más largo que un año en Venus (órbita).\n• Rota al revés, posiblemente por un choque gigante en el pasado.",
-      en: "Venus is Earth's evil twin.\n\nThe System's Hell:\n• It has thousands of volcanoes, possibly active.\n• Its CO2 atmosphere creates a brutal greenhouse effect, melting lead on its surface.\n• A day on Venus (rotation) is longer than a year on Venus (orbit).\n• It rotates backwards, possibly due to a giant crash in the past.",
+      es: "Venus es el gemelo malvado de la Tierra.\n\nEl Infierno del Sistema:\n• Tiene miles de volcanes, y algunos podrían seguir activos.\n• Su atmósfera de CO2 crea un efecto invernadero brutal: su superficie está tan caliente que el plomo se derretiría.\n• Un día en Venus (una vuelta sobre sí mismo: 243 días terrestres) es más largo que su año (una vuelta al Sol: 225 días terrestres).\n• Gira al revés, quizá por un choque gigante en el pasado.",
+      en: "Venus is Earth's evil twin.\n\nThe System's Hell:\n• It has thousands of volcanoes, and some may still be active.\n• Its CO2 atmosphere creates a brutal greenhouse effect: the surface is so hot that lead would melt.\n• A day on Venus (one spin: 243 Earth days) is longer than its year (one trip around the Sun: 225 Earth days).\n• It spins backwards, maybe because of a giant crash in the past.",
     },
     stats: {
       es: [
-        { l: "Temp", v: "462 °C" },
+        { l: "Temp", v: "464 °C" },
         { l: "Rotación", v: "Retrógrada" },
         { l: "Atmósfera", v: "CO2 denso" },
+        { l: "Lunas", v: "0" },
       ],
       en: [
-        { l: "Temp", v: "462 °C" },
+        { l: "Temp", v: "464 °C" },
         { l: "Rotation", v: "Retrograde" },
         { l: "Atmosphere", v: "Dense CO2" },
+        { l: "Moons", v: "0" },
       ],
     },
   },
@@ -643,19 +655,19 @@ const waypointsData = [
       en: "I'm the only one with chocolate!",
     },
     details: {
-      es: "La Tierra es un oasis en el espacio.\n\nDatos de nuestro hogar:\n• Nuestra atmósfera tiene 5 capas que nos protegen de meteoritos y radiación.\n• La Luna se aleja de nosotros 3.8 cm cada año.\n• El lugar más profundo, la Fosa de las Marianas, es más profundo que la altura del Everest.\n• Tenemos auroras boreales gracias a nuestro campo magnético chocando con el viento solar.",
-      en: "Earth is an oasis in space.\n\nFacts about our home:\n• Our atmosphere has 5 layers protecting us from meteors and radiation.\n• The Moon moves away from us 3.8 cm every year.\n• The deepest place, the Mariana Trench, is deeper than Everest is tall.\n• We have auroras thanks to our magnetic field clashing with solar wind.",
+      es: "La Tierra es un oasis en el espacio.\n\nDatos de nuestro hogar:\n• Nuestra atmósfera tiene 5 capas que nos protegen de meteoritos y radiación.\n• La Luna se aleja de nosotros 3.8 cm cada año.\n• El lugar más profundo, la Fosa de las Marianas, es más profundo que la altura del Everest.\n• Tenemos auroras gracias a que nuestro campo magnético choca con el viento solar.",
+      en: "Earth is an oasis in space.\n\nFacts about our home:\n• Our atmosphere has 5 layers protecting us from meteors and radiation.\n• The Moon moves away from us 3.8 cm every year.\n• The deepest place, the Mariana Trench, is deeper than Everest is tall.\n• We have auroras thanks to our magnetic field clashing with the solar wind.",
     },
     stats: {
       es: [
-        { l: "Población", v: "8,000M+" },
-        { l: "Agua", v: "71% Superficie" },
-        { l: "Lunas", v: "1 (La Luna)" },
+        { l: "Población", v: "Más de 8,000 millones" },
+        { l: "Agua", v: "71% de la superficie" },
+        { l: "Lunas", v: "1 (la Luna)" },
       ],
       en: [
-        { l: "Population", v: "8B+" },
-        { l: "Water", v: "71% Surface" },
-        { l: "Moons", v: "1 (The Moon)" },
+        { l: "Population", v: "Over 8 billion" },
+        { l: "Water", v: "71% of the surface" },
+        { l: "Moons", v: "1 (the Moon)" },
       ],
     },
   },
@@ -675,19 +687,21 @@ const waypointsData = [
       en: "My sunsets are blue!",
     },
     details: {
-      es: "Marte es el objetivo de los futuros exploradores.\n\nMaravillas Marcianas:\n• Tiene casquetes polares de hielo de agua y hielo seco.\n• Sus tormentas de polvo pueden cubrir todo el planeta durante meses.\n• El rover Curiosity encontró evidencia de que Marte tuvo ríos y lagos en el pasado.\n• Su gravedad es solo el 38% de la Tierra, ¡podrías saltar lejísimos!",
-      en: "Mars is the target for future explorers.\n\nMartian Wonders:\n• It has polar caps of water ice and dry ice.\n• Its dust storms can cover the entire planet for months.\n• The Curiosity rover found evidence that Mars had rivers and lakes in the past.\n• Its gravity is only 38% of Earth's, you could jump really high!",
+      es: "Marte es el objetivo de los futuros exploradores.\n\nMaravillas Marcianas:\n• Tiene casquetes polares de hielo de agua y de hielo seco (dióxido de carbono congelado).\n• Sus tormentas de polvo pueden cubrir todo el planeta durante meses.\n• El rover Curiosity encontró evidencia de que Marte tuvo ríos y lagos en el pasado.\n• Su gravedad es solo el 38% de la de la Tierra, ¡podrías saltar lejísimos!",
+      en: "Mars is the target for future explorers.\n\nMartian Wonders:\n• It has polar caps of water ice and dry ice (frozen carbon dioxide).\n• Its dust storms can cover the entire planet for months.\n• The Curiosity rover found evidence that Mars had rivers and lakes in the past.\n• Its gravity is only 38% of Earth's, you could jump really high!",
     },
     stats: {
       es: [
         { l: "Montaña", v: "Monte Olimpo" },
-        { l: "Misiones", v: "Curiosity, etc." },
+        { l: "Misiones", v: "Curiosity, Perseverance…" },
         { l: "Color", v: "Óxido de hierro" },
+        { l: "Lunas", v: "2 (Fobos y Deimos)" },
       ],
       en: [
         { l: "Mountain", v: "Olympus Mons" },
-        { l: "Missions", v: "Curiosity, etc." },
-        { l: "Color", v: "Iron Oxide" },
+        { l: "Missions", v: "Curiosity, Perseverance…" },
+        { l: "Color", v: "Iron oxide" },
+        { l: "Moons", v: "2 (Phobos and Deimos)" },
       ],
     },
   },
@@ -699,21 +713,21 @@ const waypointsData = [
     name: { es: "Júpiter", en: "Jupiter" },
     offset: { x: 35, y: 10, z: 60 },
     desc: { es: "El rey gigante de gas.", en: "The giant gas king." },
-    funFact: { es: "¡Protejo a la Tierra!", en: "I shield Earth!" },
+    funFact: { es: "¡Me caben 1,300 Tierras!", en: "1,300 Earths fit in me!" },
     details: {
-      es: "Júpiter es una estrella fallida (le faltó masa).\n\nEl Gigante:\n• Gira rapidísimo: un día dura menos de 10 horas.\n• Su campo magnético es 14 veces más fuerte que el de la Tierra.\n• Tiene auroras en sus polos que son más grandes que nuestro planeta entero.\n• Su luna Europa tiene un océano subterráneo que podría albergar vida.",
-      en: "Jupiter is a failed star (lacked mass).\n\nThe Giant:\n• It spins super fast: a day lasts less than 10 hours.\n• Its magnetic field is 14 times stronger than Earth's.\n• It has auroras at its poles larger than our entire planet.\n• Its moon Europa has a subsurface ocean that might harbor life.",
+      es: "A Júpiter a veces le dicen 'estrella fallida', pero tendría que tener unas 80 veces más masa para brillar como una estrella.\n\nEl Gigante:\n• Gira rapidísimo: un día dura menos de 10 horas.\n• Su campo magnético es entre 16 y 54 veces más fuerte que el de la Tierra.\n• Tiene auroras en sus polos que son más grandes que nuestro planeta entero.\n• Su luna Europa tiene un océano bajo el hielo que podría tener condiciones para la vida.",
+      en: "Jupiter is sometimes called a 'failed star', but it would need about 80 times more mass to shine like a star.\n\nThe Giant:\n• It spins super fast: a day lasts less than 10 hours.\n• Its magnetic field is 16 to 54 times stronger than Earth's.\n• It has auroras at its poles larger than our entire planet.\n• Its moon Europa has an ocean under its ice that might have conditions for life.",
     },
     stats: {
       es: [
         { l: "Diámetro", v: "139,820 km" },
-        { l: "Lunas", v: "79 confirmadas" },
-        { l: "Mancha", v: "Tormenta eterna" },
+        { l: "Lunas", v: moonsWithDate(MOONS.jupiter, "es") },
+        { l: "Gran Mancha Roja", v: "Tormenta de siglos" },
       ],
       en: [
         { l: "Diameter", v: "139,820 km" },
-        { l: "Moons", v: "79 confirmed" },
-        { l: "Spot", v: "Eternal storm" },
+        { l: "Moons", v: moonsWithDate(MOONS.jupiter, "en") },
+        { l: "Great Red Spot", v: "Centuries-old storm" },
       ],
     },
   },
@@ -731,19 +745,21 @@ const waypointsData = [
       en: "I would float in a bathtub!",
     },
     details: {
-      es: "Saturno es el señor de los anillos.\n\nCuriosidades:\n• En su polo norte tiene una tormenta extraña con forma de hexágono perfecto.\n• Su luna Titán es la única luna con atmósfera densa y lagos de metano líquido.\n• Irradia más energía al espacio de la que recibe del Sol.\n• Los anillos desaparecerán en unos 100 millones de años.",
-      en: "Saturn is the lord of the rings.\n\nCuriosities:\n• At its north pole, it has a strange storm shaped like a perfect hexagon.\n• Its moon Titan is the only moon with a dense atmosphere and liquid methane lakes.\n• It radiates more energy into space than it receives from the Sun.\n• The rings will disappear in about 100 million years.",
+      es: "Saturno es el señor de los anillos.\n\nCuriosidades:\n• En su polo norte tiene una tormenta extraña con forma de hexágono.\n• Su luna Titán es la única luna con una atmósfera densa, y tiene lagos de metano líquido.\n• Despide más energía al espacio de la que recibe del Sol.\n• Sus anillos se van deshaciendo poco a poco: podrían desaparecer en unos 100 a 300 millones de años.",
+      en: "Saturn is the lord of the rings.\n\nCuriosities:\n• At its north pole, it has a strange storm shaped like a hexagon.\n• Its moon Titan is the only moon with a dense atmosphere, and it has lakes of liquid methane.\n• It gives off more energy into space than it receives from the Sun.\n• Its rings are slowly falling apart: they could disappear in about 100 to 300 million years.",
     },
     stats: {
       es: [
         { l: "Anillos", v: "Hielo y roca" },
         { l: "Densidad", v: "Menor que el agua" },
         { l: "Día", v: "10.7 horas" },
+        { l: "Lunas", v: moonsWithDate(MOONS.saturn, "es") },
       ],
       en: [
         { l: "Rings", v: "Ice and rock" },
         { l: "Density", v: "Less than water" },
         { l: "Day", v: "10.7 hours" },
+        { l: "Moons", v: moonsWithDate(MOONS.saturn, "en") },
       ],
     },
   },
@@ -763,19 +779,21 @@ const waypointsData = [
       en: "I smell like rotten eggs!",
     },
     details: {
-      es: "Urano es un mundo misterioso y helado.\n\nEl Planeta Tumbado:\n• Tarda 84 años terrestres en dar una vuelta al Sol.\n• Tiene 13 anillos tenues, pero son muy oscuros y difíciles de ver.\n• Sus lunas tienen nombres de personajes de obras de William Shakespeare.\n• Es el único planeta que no irradia más calor del que recibe.",
-      en: "Uranus is a mysterious, icy world.\n\nThe Tilted Planet:\n• It takes 84 Earth years to orbit the Sun once.\n• It has 13 faint rings, but they are very dark and hard to see.\n• Its moons are named after characters from William Shakespeare's plays.\n• It is the only planet that does not radiate more heat than it receives.",
+      es: "Urano es un mundo misterioso y helado.\n\nEl Planeta Tumbado:\n• Tarda 84 años terrestres en dar una vuelta al Sol.\n• Tiene 13 anillos, pero son muy oscuros y difíciles de ver.\n• Casi todas sus lunas tienen nombres de personajes de obras de William Shakespeare y Alexander Pope.\n• Es el planeta gigante que menos calor propio despide.",
+      en: "Uranus is a mysterious, icy world.\n\nThe Tilted Planet:\n• It takes 84 Earth years to orbit the Sun once.\n• It has 13 rings, but they are very dark and hard to see.\n• Almost all its moons are named after characters from works by William Shakespeare and Alexander Pope.\n• It is the giant planet that gives off the least heat of its own.",
     },
     stats: {
       es: [
-        { l: "Temp", v: "-224 °C" },
+        { l: "Temp. mínima", v: "-224 °C" },
         { l: "Eje", v: "Inclinado 98°" },
         { l: "Color", v: "Metano" },
+        { l: "Lunas", v: moonsWithDate(MOONS.uranus, "es") },
       ],
       en: [
-        { l: "Temp", v: "-224 °C" },
+        { l: "Lowest temp", v: "-224 °C" },
         { l: "Axis", v: "Tilted 98°" },
         { l: "Color", v: "Methane" },
+        { l: "Moons", v: moonsWithDate(MOONS.uranus, "en") },
       ],
     },
   },
@@ -788,23 +806,25 @@ const waypointsData = [
     offset: { x: 20, y: 5, z: 40 },
     desc: { es: "Vientos supersónicos.", en: "Supersonic winds." },
     funFact: {
-      es: "¡Aquí llueven diamantes!",
-      en: "It rains diamonds here!",
+      es: "¡Quizá aquí lluevan diamantes!",
+      en: "It might rain diamonds here!",
     },
     details: {
-      es: "Neptuno es el último planeta oficial.\n\nEl Gigante Ventoso:\n• Tiene una tormenta oscura llamada la Gran Mancha Oscura que aparece y desaparece.\n• Su luna Tritón gira al revés y tiene géiseres de nitrógeno líquido.\n• Tarda 165 años en orbitar el Sol; solo ha completado una vuelta desde que se descubrió en 1846.\n• Es 4 veces más ancho que la Tierra.",
-      en: "Neptune is the last official planet.\n\nThe Windy Giant:\n• It has a dark storm called the Great Dark Spot that appears and disappears.\n• Its moon Triton orbits backwards and has liquid nitrogen geysers.\n• It takes 165 years to orbit the Sun; it has only completed one lap since its discovery in 1846.\n• It is 4 times wider than Earth.",
+      es: "Neptuno es el planeta más lejano del Sol.\n\nEl Gigante Ventoso:\n• Tiene tormentas oscuras, como la Gran Mancha Oscura, que aparecen y desaparecen.\n• Su luna Tritón le da vueltas al revés y lanza géiseres de gas de nitrógeno y polvo.\n• Tarda 165 años en dar una vuelta al Sol: desde que se descubrió en 1846 solo ha completado una.\n• Es casi 4 veces más ancho que la Tierra.",
+      en: "Neptune is the farthest planet from the Sun.\n\nThe Windy Giant:\n• It has dark storms, like the Great Dark Spot, that appear and disappear.\n• Its moon Triton orbits it backwards and shoots geysers of nitrogen gas and dust.\n• It takes 165 years to orbit the Sun: since its discovery in 1846 it has completed only one lap.\n• It is almost 4 times wider than Earth.",
     },
     stats: {
       es: [
-        { l: "Viento", v: "2,100 km/h" },
+        { l: "Viento", v: "Más de 2,000 km/h" },
         { l: "Año", v: "165 años terrestres" },
-        { l: "Descubierto", v: "Matemáticamente" },
+        { l: "Descubierto", v: "Con matemáticas" },
+        { l: "Lunas", v: moonsWithDate(MOONS.neptune, "es") },
       ],
       en: [
-        { l: "Wind", v: "2,100 km/h" },
+        { l: "Wind", v: "Over 2,000 km/h" },
         { l: "Year", v: "165 Earth years" },
-        { l: "Found", v: "Mathematically" },
+        { l: "Found", v: "With math" },
+        { l: "Moons", v: moonsWithDate(MOONS.neptune, "en") },
       ],
     },
   },
@@ -814,21 +834,21 @@ const waypointsData = [
     name: { es: "Vía Láctea", en: "Milky Way" },
     offset: { x: 0, y: 4000, z: 8000 },
     desc: { es: "Nuestra ciudad estelar.", en: "Our stellar city." },
-    funFact: { es: "¡Vamos a chocar!", en: "We'll crash!" },
+    funFact: { es: "¡Quizá choque con Andrómeda!", en: "I might crash into Andromeda!" },
     details: {
-      es: "La Vía Láctea es inmensa y antigua.\n\nNuestro Vecindario:\n• Es casi tan vieja como el universo mismo, unos 13.600 millones de años.\n• Es parte del 'Grupo Local' de galaxias, junto con Andrómeda y Triángulo.\n• Se mueve por el espacio a 600 km por segundo.\n• La luz tarda 100.000 años en cruzarla de lado a lado.",
-      en: "The Milky Way is immense and ancient.\n\nOur Neighborhood:\n• It is almost as old as the universe itself, about 13.6 billion years.\n• It is part of the 'Local Group' of galaxies, along with Andromeda and Triangulum.\n• It moves through space at 600 km per second.\n• Light takes 100,000 years to cross it from side to side.",
+      es: "La Vía Láctea es inmensa y antigua.\n\nNuestro Vecindario:\n• Es casi tan vieja como el universo mismo: unos 13,600 millones de años.\n• Es parte del 'Grupo Local' de galaxias, junto con Andrómeda y Triángulo.\n• Se mueve por el espacio a unos 600 km por segundo.\n• La luz tarda unos 100,000 años en cruzarla de lado a lado.",
+      en: "The Milky Way is immense and ancient.\n\nOur Neighborhood:\n• It is almost as old as the universe itself: about 13.6 billion years.\n• It is part of the 'Local Group' of galaxies, along with Andromeda and Triangulum.\n• It moves through space at about 600 km per second.\n• Light takes about 100,000 years to cross it from side to side.",
     },
     stats: {
       es: [
-        { l: "Estrellas", v: "100-400 Billones" },
-        { l: "Tipo", v: "Espiral Barrada" },
-        { l: "Diámetro", v: "100,000 años luz" },
+        { l: "Estrellas", v: "De 100,000 a 400,000 millones" },
+        { l: "Tipo", v: "Espiral barrada" },
+        { l: "Diámetro", v: "Unos 100,000 años luz" },
       ],
       en: [
-        { l: "Stars", v: "100-400 Billion" },
-        { l: "Type", v: "Barred Spiral" },
-        { l: "Diameter", v: "100,000 light years" },
+        { l: "Stars", v: "100 to 400 billion" },
+        { l: "Type", v: "Barred spiral" },
+        { l: "Diameter", v: "About 100,000 light-years" },
       ],
     },
   },
@@ -1001,7 +1021,13 @@ function updateLabels(currentVal) {
         return;
       }
 
-      const x = (tempV.x * 0.5 + 0.5) * screenW;
+      // Mantener la etiqueta dentro de la pantalla (importante en celular)
+      const halfW = element.offsetWidth / 2;
+      const rawX = (tempV.x * 0.5 + 0.5) * screenW;
+      const x =
+        halfW * 2 + 16 > screenW
+          ? screenW / 2
+          : Math.min(Math.max(rawX, halfW + 8), screenW - halfW - 8);
       const y = (tempV.y * -0.5 + 0.5) * screenH;
 
       element.style.opacity = 1;
