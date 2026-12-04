@@ -437,6 +437,7 @@ select:hover {
 .stat-row {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
 }
 .stat-label {
   color: #888;
@@ -444,6 +445,22 @@ select:hover {
 }
 .stat-val {
   color: #fff;
+  text-align: right;
+}
+
+/* Celular: etiquetas más angostas para que quepan en pantallas de 375 px */
+@media (max-width: 480px) {
+  .planet-label {
+    gap: 4px;
+  }
+  .owl-fact {
+    max-width: 100px;
+  }
+  .label-content {
+    min-width: 0;
+    max-width: 220px;
+    padding: 12px;
+  }
 }
 
 .planet-desc {
